@@ -323,6 +323,7 @@ export const api = {
   deleteExpense: async (spaceId: string, expenseId: string): Promise<{ ok: boolean }> => {
     requireFirebaseConfigured();
     const user = getCurrentUser();
+    if (!user) throw new Error("Authentication required to delete an expense");
     return firestoreDb.deleteExpense(spaceId, expenseId, user);
   },
 
@@ -361,6 +362,7 @@ export const api = {
   deleteSettlement: async (spaceId: string, settlementId: string): Promise<{ ok: boolean }> => {
     requireFirebaseConfigured();
     const user = getCurrentUser();
+    if (!user) throw new Error("Authentication required to delete a settlement");
     return firestoreDb.deleteSettlement(spaceId, settlementId, user);
   },
 

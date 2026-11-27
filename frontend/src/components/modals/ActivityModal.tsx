@@ -374,7 +374,7 @@ export function ActivityModal({
                     {act.details}
                   </p>
 
-                  {act.amount !== undefined && act.amount > 0 && (
+                  {act.amount !== undefined && Number(act.amount) > 0 && (
                     <div style={{ marginTop: 6 }}>
                       <span
                         style={{

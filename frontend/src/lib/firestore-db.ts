@@ -384,13 +384,18 @@ export const firestoreDb = {
   ): Promise<void> {
     if (!db) return;
     try {
+      // The Firestore rule requires actor_id == request.auth.uid.
+      // Always use the currently authenticated Firebase UID so the rule passes,
+      // regardless of what member-local ID was passed in.
+      const { getAuth } = await import("firebase/auth");
+      const authUid = getAuth().currentUser?.uid ?? activity.actor_id;
       const actId = generateId();
       const payload: any = {
         id: actId,
         space_id: spaceId,
         type: activity.type,
         actor_name: activity.actor_name,
-        actor_id: activity.actor_id,
+        actor_id: authUid,
         details: activity.details,
         created_at: nowIso(),
       };
